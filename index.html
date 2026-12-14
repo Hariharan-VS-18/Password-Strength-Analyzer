@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A private, browser-based password strength analyzer.">
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="logo" aria-hidden="true">🔐</div>
+      <p class="eyebrow">SECURITY TOOL</p>
+      <h1>Password Strength Analyzer</h1>
+      <p class="subtitle">Check your password strength and learn how to make it safer.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="analyzer-title">
+      <h2 id="analyzer-title">Test your password</h2>
+      <label for="password">Enter a password</label>
+      <div class="password-wrap">
+        <input id="password" type="password" placeholder="Type a password..." autocomplete="new-password" spellcheck="false">
+        <button id="togglePassword" class="show-btn" type="button" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="meter-heading">
+        <span>Strength</span>
+        <strong id="strengthLabel" class="strength-label">Not tested</strong>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter">
+        <div id="meterFill" class="meter-fill"></div>
+      </div>
+
+      <h3>Security checklist</h3>
+      <ul class="checks" id="checks">
+        <li data-check="length"><span>○</span> At least 12 characters</li>
+        <li data-check="upper"><span>○</span> Contains an uppercase letter</li>
+        <li data-check="lower"><span>○</span> Contains a lowercase letter</li>
+        <li data-check="number"><span>○</span> Contains a number</li>
+        <li data-check="symbol"><span>○</span> Contains a special character</li>
+        <li data-check="unique"><span>○</span> Avoids repeated characters</li>
+        <li data-check="common"><span>○</span> Is not a commonly used password</li>
+      </ul>
+
+      <div class="feedback" id="feedback" aria-live="polite">Your password is checked locally in this browser.</div>
+      <div class="suggestion">
+        <div>
+          <h3>Need a stronger password?</h3>
+          <p>Generate a random password using your browser's secure random generator.</p>
+        </div>
+        <button id="generateBtn" class="primary" type="button">Generate password</button>
+      </div>
+      <div id="generatedWrap" class="generated hidden">
+        <input id="generatedPassword" type="text" readonly aria-label="Generated password">
+        <button id="copyBtn" class="secondary" type="button">Copy</button>
+      </div>
+      <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      <p>Privacy first: passwords are analyzed in your browser and are never sent to a server or saved.</p>
+      <p class="note">This is a learning tool, not a guarantee that a password has never appeared in a data breach.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
